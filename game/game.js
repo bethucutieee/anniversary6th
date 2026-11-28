@@ -7,6 +7,23 @@ const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 const blocksLeftText = document.getElementById("blocksLeft");
 const backButton = document.getElementById("backButton");
+// ===== MUSIC =====
+const gameplayMusic = new Audio("music/gameplay.mp3");
+
+gameplayMusic.loop = true;
+gameplayMusic.volume = 1;
+
+function playGameplayMusic() {
+    gameplayMusic.currentTime = 0;
+    gameplayMusic.play().catch(error => {
+        console.log("Không thể phát nhạc:", error);
+    });
+}
+
+function stopGameplayMusic() {
+    gameplayMusic.pause();
+    gameplayMusic.currentTime = 0;
+}
 
 let animationId = null;
 let running = false;
@@ -269,6 +286,7 @@ function updateParticles() {
 
 function endGame() {
     running = false;
+    stopGameplayMusic(); 
     cancelAnimationFrame(animationId);
 
     gameScreen.classList.remove("hidden");
@@ -386,6 +404,7 @@ function startGame() {
     resizeCanvas();
     resetPositions();
     createBlocks();
+    playGameplayMusic(); 
 
     running = true;
     animationId = requestAnimationFrame(gameLoop);
@@ -395,6 +414,7 @@ function returnToMenu() {
     if (gameScreen.classList.contains("screen-fade-out")) return;
 
     running = false;
+    stopGameplayMusic(); 
     cancelAnimationFrame(animationId);
 
     gameScreen.classList.add("screen-fade-out");
