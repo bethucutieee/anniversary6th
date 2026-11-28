@@ -76,5 +76,22 @@
     </main>
 
     <script src="script.js"></script>
+
+    <script>
+    const letterMusic = new Audio("game/music/letter.mp3");
+
+    letterMusic.loop = true;
+    letterMusic.volume = 1; 
+
+    function startLetterMusic() {
+        letterMusic.play().catch(() => {
+            document.addEventListener("pointerdown", () => {
+                letterMusic.play().catch(() => {});
+            }, { once: true });
+        });
+    }
+
+    startLetterMusic();
+    </script>
 </body>
 </html>
