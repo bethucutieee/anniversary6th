@@ -8,7 +8,7 @@ const ctx = canvas.getContext("2d");
 const blocksLeftText = document.getElementById("blocksLeft");
 const backButton = document.getElementById("backButton");
 // ===== MUSIC =====
-const gameplayMusic = new Audio("music/gameplay.mp3");
+const gameplayMusic = new Audio("game/music/gameplay.mp3");
 
 gameplayMusic.loop = true;
 gameplayMusic.volume = 1;
